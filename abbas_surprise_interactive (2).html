@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عباس | رسالة سرية</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Amiri:wght@400;700&display=swap');
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#080607;color:#fff;font-family:Cairo,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 50% 15%,#57091d 0%,#1b080e 38%,#050505 78%);z-index:-2}
+body:after{content:"";position:fixed;inset:0;opacity:.13;pointer-events:none;background-image:radial-gradient(#ff3158 1px,transparent 1px);background-size:27px 27px;z-index:-1}
+main{width:min(92%,680px);margin:auto;padding:35px 0 65px;text-align:center}
+.tag{font-size:11px;letter-spacing:4px;color:#ff8297}.topheart{font-size:35px;color:#ff1744;text-shadow:0 0 25px #ff1744;margin:18px}
+h1{font-size:clamp(38px,10vw,65px);margin:0 0 10px}h1 span{color:#ff234c}
+p{line-height:2}.intro{color:#e8cbd1;max-width:480px;margin:10px auto 25px}
+.card{background:linear-gradient(145deg,#1c1015,#0c0a0b);border:1px solid #792039;border-radius:25px;padding:25px 20px;margin:22px 0;box-shadow:0 15px 45px #0009,0 0 25px #e5092f16}
+button{font:700 15px Cairo;border:1px solid #ff5573;border-radius:30px;padding:13px 24px;color:white;background:linear-gradient(100deg,#a90027,#f02c51);box-shadow:0 8px 25px #e5092f44;cursor:pointer;margin:8px}
+button:disabled{opacity:.55;cursor:default}
+.hidden{display:none!important}.serif{font-family:Amiri,serif;font-size:25px;line-height:2;color:#fff0f3}
+.small{font-size:12px;color:#ff8ca0;letter-spacing:2px}.muted{color:#cbbbc0;font-size:13px}
+#gift{font-size:68px;cursor:pointer;display:inline-block;filter:drop-shadow(0 0 15px #f13);animation:bob 1.8s infinite}
+@keyframes bob{50%{transform:translateY(-9px) rotate(4deg)}}
+#gift.open{animation:pop .6s forwards}@keyframes pop{to{transform:scale(1.5) rotate(12deg);opacity:0}}
+.reveal{animation:up .7s both}@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.choices{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.choice{background:#180b10;border:1px solid #722036;padding:11px 17px;border-radius:18px;cursor:pointer}
+.choice.selected{background:#650d25;border-color:#ff4568}
+#stars{font-size:24px;letter-spacing:8px;color:#ff5274;line-height:2}
+.footer{font-size:11px;color:#9f858d;margin-top:35px}
+</style></head>
+<body>
+<div id="lockscreen" style="position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(ellipse at 50% 20%,#57091d 0%,#1b080e 48%,#050505 100%);font-family:Cairo,sans-serif;text-align:center">
+  <div style="width:min(100%,430px);padding:32px 24px;border:1px solid #792039;border-radius:25px;background:linear-gradient(145deg,#1c1015,#0c0a0b);box-shadow:0 15px 45px #0009">
+    <div style="font-size:38px;color:#ff234c">🔒</div>
+    <div style="color:#ff8297;font-size:11px;letter-spacing:3px;margin:12px 0">PRIVATE SURPRISE</div>
+    <h2 style="margin:0;color:white;font-size:27px">هذه المفاجأة لك وحدك يا عباس</h2>
+    <p style="color:#e8cbd1;line-height:2;font-size:14px">أدخل كلمة السر حتى تكتشف ما ينتظرك ❤️</p>
+    <input id="passwordInput" type="password" placeholder="كلمة السر" autocomplete="off"
+      style="width:100%;padding:14px;border-radius:14px;border:1px solid #792039;background:#090607;color:white;text-align:center;font:700 20px Cairo;outline:none">
+    <button id="unlockBtn" style="font:700 15px Cairo;border:0;border-radius:30px;padding:13px 28px;color:white;background:linear-gradient(100deg,#a90027,#f02c51);margin-top:16px;cursor:pointer">افتح المفاجأة ♥</button>
+    <p id="passwordError" style="color:#ff8297;font-size:12px;min-height:20px;margin:12px 0 0"></p>
+  </div>
+</div>
+<div id="siteContent" style="display:none">
+<main>
+<div class="tag">PRIVATE LITTLE SURPRISE</div><div class="topheart">♥</div>
+<h1>يا <span>عباس</span>…</h1>
+<p class="intro">هذه ليست صفحة عادية. فيها شيء صغير مخبّأ لك… لكن عليك اكتشافه بنفسك.</p>
+<section class="card" id="start">
+<div class="small">المهمة الأولى</div>
+<p class="serif">قبل أن تبدأ، اختر الشيء الذي يشبه مزاجك الآن:</p>
+<div class="choices" id="moods">
+<div class="choice">☕ هدوء</div><div class="choice">⚡ حماس</div><div class="choice">🌙 سهر</div>
+</div><p class="muted" id="hint">اختر واحدة لفتح الرسالة التالية.</p>
+</section>
+<section class="card hidden" id="letter">
+<div class="small">تم فتح الرسالة الأولى</div>
+<p class="serif">بعض الأشخاص لا يحتاجون إلى مناسبة كي نخبرهم أنهم غاليون…<br>يكفي أنهم موجودون، وأن لهم أثرًا لطيفًا في تفاصيل الأيام.</p>
+<button id="next">كمّل… المفاجأة لم تصل بعد ♥</button>
+</section>
+<section class="card hidden" id="box">
+<div class="small">وجدت الهدية المخفية!</div>
+<p class="muted">اضغط على الظرف لفتح آخر مفاجأة</p>
+<div id="gift" role="button" tabindex="0" aria-label="افتح الهدية">💌</div>
+</section>
+<section class="card hidden" id="final">
+<div class="small">رسالة أخيرة — لعباس فقط</div>
+<div id="stars">✦ ✧ ✦ ✧ ✦</div>
+<p class="serif">عباس، أتمنى أن تظل الحياة كريمة معك،<br>وأن تجد في كل يوم سببًا جديدًا للابتسام.<br>لا تنسَ أن وجودك يصنع فرقًا جميلًا،<br>وأنك تستحق كل الأشياء الحلوة التي تنتظرها. ❤️</p>
+<p class="muted">خلي هذه الرسالة ذكرى صغيرة ترجع لها كلما احتجت ابتسامة.</p>
+<div class="small">صُنعت لك بالأحمر والأسود 🖤</div>
+</section>
+<div class="footer">A LITTLE SECRET MADE JUST FOR YOU · ♥</div>
+</main>
+</div>
+<script>
+const passwordInput=document.getElementById('passwordInput');
+const unlock=()=>{
+ if(passwordInput.value==='16/9'){
+   document.getElementById('lockscreen').style.display='none';
+   document.getElementById('siteContent').style.display='block';
+ }else{
+   document.getElementById('passwordError').textContent='كلمة السر غير صحيحة، حاول مرة أخرى.';
+   passwordInput.value='';
+   passwordInput.focus();
+ }
+};
+document.getElementById('unlockBtn').addEventListener('click',unlock);
+passwordInput.addEventListener('keydown',e=>{if(e.key==='Enter')unlock();});
+const $=id=>document.getElementById(id);
+document.querySelectorAll('.choice').forEach(el=>el.addEventListener('click',()=>{
+ document.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));
+ el.classList.add('selected');$('hint').textContent='اختيار جميل… الرسالة صارت جاهزة.';
+ setTimeout(()=>{$('letter').classList.remove('hidden');$('letter').classList.add('reveal');$('letter').scrollIntoView({behavior:'smooth',block:'center'});},350);
+}));
+$('next').onclick=()=>{$('box').classList.remove('hidden');$('box').classList.add('reveal');$('box').scrollIntoView({behavior:'smooth',block:'center'});};
+function openGift(){$('gift').classList.add('open');setTimeout(()=>{$('final').classList.remove('hidden');$('final').classList.add('reveal');$('final').scrollIntoView({behavior:'smooth',block:'center'});},450);}
+$('gift').onclick=openGift;$('gift').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift();}};
+for(let i=0;i<22;i++){let h=document.createElement('span');h.textContent='♥';h.style.cssText=`position:fixed;left:${Math.random()*100}%;bottom:-30px;color:#e92b50;opacity:.45;pointer-events:none;animation:rise ${7+Math.random()*8}s linear ${Math.random()*8}s infinite;font-size:${10+Math.random()*14}px`;document.body.appendChild(h)}
+</script>
+<style>@keyframes rise{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}</style>
+</body></html>
